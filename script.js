@@ -1,5 +1,6 @@
 /* Brian Machoka portfolio: script.js - UPDATED
-   Matches index.html + style.css (ids and classes unchanged). */
+   Matches index.html (screenshot popup, NOT iframe) + style.css
+   Ids/classes unchanged: #nav #burger #menu #navOverlay #progress #year #typed #projectDialog */
 (() => {
   'use strict';
 
@@ -14,22 +15,18 @@
   const dialog = $('#projectDialog');
 
   /* ---------- Mobile menu ---------- */
-  let lastMenuOpener = null;
   const lockBody = (lock) => { document.body.style.overflow = lock ? 'hidden' : ''; };
-
   const setMenu = (open) => {
     if (!menu || !burger) return;
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     if (overlay) overlay.classList.toggle('show', open);
-    // Only lock body if dialog is not open
     if (!dialog || !dialog.open) lockBody(open);
-    if (open) lastMenuOpener = burger;
   };
   if (burger) burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   if (overlay) overlay.addEventListener('click', () => setMenu(false));
 
-  // FIX: auto-close menu when resizing to desktop
+  // Auto-close menu on desktop resize
   const mqDesktop = matchMedia('(min-width: 900px)');
   const onResizeMenu = () => { if (mqDesktop.matches) setMenu(false); };
   mqDesktop.addEventListener('change', onResizeMenu);
@@ -67,68 +64,72 @@
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Live project previews (pop-up) ---------- */
+  /* ---------- CHANGED: Screenshot popup on SAME tab (no iframe) ---------- */
   if (dialog) {
-    const frame = dialog.querySelector('.project-dialog-frame');
+    const img = dialog.querySelector('.project-dialog-img');
+    const descEl = dialog.querySelector('.project-dialog-desc');
+    const tagsEl = dialog.querySelector('.project-dialog-tags');
     const titleEl = $('#projectDialogTitle');
     const openLink = dialog.querySelector('.project-dialog-link');
     const closeBtn = dialog.querySelector('.project-dialog-close');
-    let lastPreviewLink = null;
-
-    const NEW_TAB_HOSTS = [
-  'www.lemwaysnest.co.ke',
-  'lemwaysnest.co.ke',
-  'modern-salon-atelier-lune.vercel.app',
-  'mwamba-logistics.vercel.app',
-  'machokamwamba.co.ke'
-];
-    const opensInNewTab = link => {
-      try { return NEW_TAB_HOSTS.includes(new URL(link.href).hostname); } catch (_) { return false; }
-    };
+    const closeBtn2 = dialog.querySelector('.project-dialog-close-btn');
+    let lastLink = null;
 
     const closeDialog = () => {
       if (dialog.open) dialog.close();
-      if (frame) frame.src = 'about:blank';
       lockBody(false);
-      if (lastPreviewLink) lastPreviewLink.focus({ preventScroll: true });
+      if (lastLink) lastLink.focus({ preventScroll: true });
     };
 
     $$('.project-preview').forEach(link => {
-      if (opensInNewTab(link)) {
-        link.target = '_blank';
-        link.rel = 'noopener';
-        return;
-      }
       link.addEventListener('click', e => {
-        if (typeof dialog.showModal !== 'function' || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        lastPreviewLink = link;
+        lastLink = link;
         const card = link.closest('.card');
-        const title = card && card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Project preview';
+        const title = card?.querySelector('h3')?.textContent.trim() || 'Project preview';
+        const desc = card?.querySelector('p:not(.tags)')?.textContent.trim() || '';
+        const tags = [...(card?.querySelectorAll('.tags span') || [])].map(s => s.textContent.trim());
+        const cardImg = card?.querySelector('.shot img')?.getAttribute('src') || '';
+
         if (titleEl) titleEl.textContent = title;
-        if (frame) { frame.title = title + ' preview'; frame.src = link.href; }
+        if (descEl) descEl.textContent = desc;
+        if (tagsEl) tagsEl.innerHTML = tags.map(t => `<span>${t}</span>`).join('');
         if (openLink) openLink.href = link.href;
+
+        if (img) {
+          img.alt = title + ' preview';
+          // Prefer real screenshot, else thum.io live screenshot
+          if (cardImg && cardImg.includes('lemways-nest.jpg')) {
+            img.src = 'https://image.thum.io/get/width/900/crop/560/' + link.href;
+          } else if (cardImg) {
+            img.src = cardImg;
+          } else {
+            img.src = 'https://image.thum.io/get/width/900/crop/560/' + link.href;
+          }
+          img.onerror = () => {
+            img.src = 'https://image.thum.io/get/width/900/crop/560/' + link.href;
+            img.onerror = null;
+          };
+        }
+
         setMenu(false);
         lockBody(true);
-        dialog.showModal();
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
         if (closeBtn) closeBtn.focus({ preventScroll: true });
       });
     });
 
     if (closeBtn) closeBtn.addEventListener('click', closeDialog);
-    // FIX: let ESC work naturally - don't preventDefault
-    dialog.addEventListener('close', () => {
-      if (frame) frame.src = 'about:blank';
-      lockBody(false);
-      if (lastPreviewLink) lastPreviewLink.focus({ preventScroll: true });
-    });
+    if (closeBtn2) closeBtn2.addEventListener('click', closeDialog);
     dialog.addEventListener('click', e => { if (e.target === dialog) closeDialog(); });
+    dialog.addEventListener('close', () => { lockBody(false); if (lastLink) lastLink.focus({ preventScroll: true }); });
   }
 
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      // Dialog handles its own ESC. Only close menu here.
       if (!dialog || !dialog.open) setMenu(false);
+      // If dialog is open, browser closes it natively
     }
   });
 
@@ -146,7 +147,7 @@
     })(t0);
   };
 
-  /* ---------- Staggered reveal on scroll - FIXED: don't remove .in ---------- */
+  /* ---------- Staggered reveal - FIXED: keep .in ---------- */
   $$('.grid,.skills,.stats,.cgrid,.certs').forEach(g =>
     [...g.children].forEach((c, i) => { c.style.transitionDelay = (i % 4) * 90 + 'ms'; }));
 
@@ -155,16 +156,13 @@
     const t = e.target;
     t.classList.add('in');
     io.unobserve(t);
-    // Clear stagger delay after animation, but KEEP .in
     setTimeout(() => { t.style.transitionDelay = ''; }, 1200);
     const c = t.querySelector('[data-count]');
     if (c) count(c);
-    // Also count if the element itself is the counter
     if (t.hasAttribute('data-count')) count(t);
   }), { threshold: .12 });
   $$('.reveal').forEach(el => io.observe(el));
 
-  // Counters outside .reveal still work
   $$('[data-count]').forEach(el => {
     if (el.closest('.reveal')) return;
     const cio = new IntersectionObserver(es => es.forEach(en => {
@@ -173,7 +171,7 @@
     cio.observe(el);
   });
 
-  /* ---------- Cursor spotlight on cards (throttled, hover only) ---------- */
+  /* ---------- Cursor spotlight (throttled, hover only) ---------- */
   if (canHover && !reduce) {
     $$('.card,.sk').forEach(el => {
       let raf = null;
@@ -189,13 +187,13 @@
     });
   }
 
-  /* ---------- Highlight the nav link of the section in view ---------- */
+  /* ---------- Nav spy ---------- */
   const spy = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-40% 0px -55% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
 
-  /* ---------- Typing effect for the role line ---------- */
+  /* ---------- Typing effect ---------- */
   const typed = $('#typed');
   if (typed) {
     const roles = ['Software Developer', 'IT Systems Specialist', 'Web Applications Engineer'];
@@ -211,10 +209,7 @@
         i += del ? -1 : 1;
         timer = setTimeout(tick, del ? 35 : 75);
       })();
-      // Stop typing if tab hidden - saves battery
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden && timer) clearTimeout(timer);
-      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden && timer) clearTimeout(timer); });
     }
   }
 })();
