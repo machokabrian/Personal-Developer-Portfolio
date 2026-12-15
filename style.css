@@ -280,3 +280,10 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px);box-sh
   .js .reveal{opacity:1;transform:none}
   .progress{display:none}
 }
+.project-dialog{width:min(720px,calc(100% - 1.5rem));height:auto;max-height:calc(100dvh - 2rem);margin:auto;padding:1.2rem}
+.project-dialog-body{overflow:auto}
+.project-dialog-img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;min-height:220px;background:#0c0c10;object-fit:cover}
+.project-dialog-desc{color:var(--muted);font-size:.92rem;line-height:1.65;margin:.9rem 0 0}
+.project-dialog-actions{display:flex;gap:.7rem;margin-top:1.1rem;flex-wrap:wrap}
+.project-dialog-actions .btn{flex:1}
+.project-dialog-note{margin-top:.8rem}
