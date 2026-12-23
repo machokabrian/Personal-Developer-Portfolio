@@ -142,29 +142,23 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px)}
 .ccard small{display:block;color:var(--muted);font-size:.76rem;letter-spacing:.04em}
 .quote{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}.quote p{font-size:1rem;font-style:italic}.quote footer{border:0;padding:1rem 0 0;text-align:left;display:grid;font-size:.85rem}.quote footer span{color:var(--muted)}
 .foot,footer{border-top:1px solid var(--line);text-align:center;padding:2rem 0;color:var(--muted);font-size:.85rem;background:var(--s1)}
-/* CHANGED: popup is now screenshot card, not iframe - never blocked */
-.project-dialog{width:min(720px,calc(100% - 1.5rem));height:auto;max-height:calc(100dvh - 2rem);margin:auto;padding:1.1rem;border:1px solid var(--line2);border-radius:var(--r);background:var(--s1);color:var(--text);box-shadow:0 30px 90px rgba(0,0,0,.75)}
+.project-dialog{width:min(1100px,calc(100% - 1.5rem));height:min(820px,calc(100dvh - 1.5rem));max-height:none;margin:auto;padding:1rem;border:1px solid var(--line2);border-radius:var(--r);background:var(--s1);color:var(--text);box-shadow:0 30px 90px rgba(0,0,0,.75)}
 .project-dialog[open]{display:flex;flex-direction:column}
 .project-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
-.project-dialog-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.project-dialog-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
 .project-dialog-head h2{flex:1;min-width:0;font-size:1.05rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project-dialog-close{display:grid;place-items:center;width:2.3rem;height:2.3rem;flex:none;border:1px solid var(--line2);border-radius:10px;background:var(--s2);color:var(--text);font-size:1rem;cursor:pointer}
 .project-dialog-close:hover{border-color:var(--gold);color:var(--gold)}
-.project-dialog-body{overflow:auto}
-.project-dialog-img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;min-height:220px;background:#0c0c10;object-fit:cover;object-position:top}
-.project-dialog-desc{color:var(--muted);font-size:.92rem;line-height:1.65;margin:.9rem 0 0}
-.project-dialog-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
-.project-dialog-tags span{border:1px solid rgba(224,179,65,.25);background:rgba(224,179,65,.06);color:var(--gold2);padding:.22rem .75rem;border-radius:999px;font-size:.76rem}
-.project-dialog-actions{display:flex;gap:.7rem;margin-top:1.1rem;flex-wrap:wrap}
-.project-dialog-actions .btn{flex:1;padding:.85rem 1rem}
-.project-dialog-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
-.project-dialog-note{margin-top:.8rem;font-size:.82rem;color:var(--muted);text-align:center}
+.project-dialog-frame{display:block;flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+.project-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:.7rem}
+.project-dialog-note{flex:1;min-width:11rem;color:var(--muted);font-size:.8rem;line-height:1.5}
+.project-dialog-link{padding:.7rem 1.1rem;font-size:.85rem}
 .wafab{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;font-size:1.5rem;box-shadow:0 12px 30px rgba(37,211,102,.4);transition:transform .2s}
 .wafab:hover{transform:scale(1.08)}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
 @keyframes blink{50%{opacity:0}}@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}@keyframes marquee{to{transform:translateX(-50%)}}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
-@media(max-width:639px){.hero{min-height:100svh;padding-top:3.8rem}.hero-bg{background-position:68% center}.hero-in{padding-bottom:1rem}.badge{font-size:.7rem}.hero h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin:.8rem 0 .3rem}.role{font-size:clamp(1.05rem,4.6vw,1.3rem)}.intro{font-size:.9rem}.cta{flex-direction:row;gap:.6rem;max-width:none;margin:1.1rem 0 1rem}.cta .btn{flex:1;padding:.75rem .5rem;font-size:.85rem}.project-dialog{padding:.85rem;border-radius:16px;width:calc(100% - 1rem)}.project-dialog-actions{flex-direction:column}.project-dialog-actions .btn{flex:none;width:100%}}
+@media(max-width:639px){.hero{min-height:100svh;padding-top:3.8rem}.hero-bg{background-position:68% center}.hero-in{padding-bottom:1rem}.badge{font-size:.7rem}.hero h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin:.8rem 0 .3rem}.role{font-size:clamp(1.05rem,4.6vw,1.3rem)}.intro{font-size:.9rem}.cta{flex-direction:row;gap:.6rem;max-width:none;margin:1.1rem 0 1rem}.cta .btn{flex:1;padding:.75rem .5rem;font-size:.85rem}.project-dialog{padding:.7rem;border-radius:16px;width:calc(100% - .8rem);height:calc(100dvh - .8rem)}.project-dialog-link{width:100%}}
 @media(min-width:640px){.skills,.grid,.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,1fr)}.cta{flex-direction:row;max-width:none;justify-content:center}}
 @media(min-width:760px){.cs-grid{grid-template-columns:repeat(3,1fr)}.certs{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.burger{display:none}.bar{height:70px}#menu{position:static;width:auto;display:flex;flex-direction:row;align-items:center;gap:1.8rem;background:none;border:0;padding:0;box-shadow:none}#menu a{padding:0}#menu a:hover,#menu a.active{background:none}#menu a:not(.pill)::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}#menu a:not(.pill){position:relative}#menu a:not(.pill):hover::after,#menu a.active::after{transform:scaleX(1)}#menu a.pill{margin:0;padding:.55rem 1.3rem;border-radius:10px}.hero{text-align:left}.hero-in{max-width:760px;margin-left:max(1.25rem,calc((100% - 1120px)/2))}.intro{margin-left:0}.cta,.social{justify-content:flex-start;margin-left:0}}
@@ -241,42 +235,36 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px)}
         <div class="shot"><div class="mock"><b></b><i></i><i></i><i></i></div><img src="https://image.thum.io/get/width/900/crop/560/https://machokamwamba.co.ke" alt="Screenshot of my developer portfolio" loading="lazy" onerror="this.remove()"></div>
         <h3>Personal Developer Portfolio</h3>
         <p>A responsive, mobile-first portfolio showcasing my projects, skills and experience, live at machokamwamba.co.ke with continuous deployment and a CV that builds itself from one data file.</p>
-        <p class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></p>
-        <div class="mlinks"><a class="more" href="https://machokamwamba.co.ke">View live <i class="fa-solid fa-arrow-right"></i></a><a class="more" href="https://github.com/machokabrian/Personal-Developer-Portfolio" target="_blank" rel="noopener">View code <i class="fa-brands fa-github"></i></a></div>
+        <div class="mlinks"><a class="more" href="https://machokamwamba.co.ke">View live <i class="fa-solid fa-arrow-right"></i></a></div>
       </article>
       <article class="card reveal">
         <div class="shot"><div class="mock"><b></b><i></i><i></i><i></i></div><img src="lemways-nest.jpg" alt="Screenshot of the Lemways Nest real estate website" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='https://image.thum.io/get/width/900/crop/560/https://www.lemwaysnest.co.ke'"></div>
         <h3>Lemways Nest: Real Estate Website</h3>
         <p>A real estate platform for a Nairobi property company: filterable listings, a page for every property with a gallery, live map and agent WhatsApp and call buttons, and a password-protected admin to add listings and photos without touching code.</p>
-        <p class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span><span>Vercel</span><span>Cloudinary</span></p>
-        <div class="mlinks"><a class="more project-preview" href="https://www.lemwaysnest.co.ke">View live <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="more" href="https://github.com/machokabrian/Real-Estate-" target="_blank" rel="noopener">View code <i class="fa-brands fa-github"></i></a></div>
+        <div class="mlinks"><a class="more project-preview" href="https://www.lemwaysnest.co.ke">View live <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
       </article>
       <article class="card reveal">
         <div class="shot"><div class="mock"><b></b><i></i><i></i><i></i></div><img src="https://image.thum.io/get/width/900/crop/560/https://modern-salon-atelier-lune.vercel.app" alt="Screenshot of the Atelier Lune salon website" loading="lazy" onerror="this.remove()"></div>
         <h3>Atelier Lune: Modern Salon</h3>
-        <p>A modern, responsive website for a beauty salon, built with a clean, elegant design and deployed live on Vercel.</p>
-        <p class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Vercel</span></p>
-        <div class="mlinks"><a class="more project-preview" href="https://modern-salon-atelier-lune.vercel.app">View live <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="more" href="https://github.com/machokabrian/modern-salon-atelier-lune" target="_blank" rel="noopener">View code <i class="fa-brands fa-github"></i></a></div>
+        <p>A modern, responsive website for a beauty salon, built with a clean, elegant design and deployed live.</p>
+        <div class="mlinks"><a class="more project-preview" href="https://modern-salon-atelier-lune.vercel.app">View live <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
       </article>
       <article class="card reveal">
         <div class="shot"><div class="mock"><b></b><i></i><i></i><i></i></div><img src="https://image.thum.io/get/width/900/crop/560/https://mwamba-logistics.vercel.app" alt="Screenshot of the Mwamba Logistics website" loading="lazy" onerror="this.remove()"></div>
         <h3>Mwamba Logistics</h3>
-        <p>A responsive logistics company website built with HTML, CSS and JavaScript, deployed live on Vercel.</p>
-        <p class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Vercel</span></p>
-        <div class="mlinks"><a class="more project-preview" href="https://mwamba-logistics.vercel.app">View live <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="more" href="https://github.com/machokabrian/mwamba-logistics" target="_blank" rel="noopener">View code <i class="fa-brands fa-github"></i></a></div>
+        <p>A responsive logistics company website with services, fleet and tracking sections and a quote request, deployed live.</p>
+        <div class="mlinks"><a class="more project-preview" href="https://mwamba-logistics.vercel.app">View live <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
       </article>
       <article class="card reveal">
         <div class="shot"><div class="mock"><b></b><i></i><i></i><i></i></div></div>
         <h3>Online Employee Selection &amp; Hiring System</h3>
         <p>A full-cycle recruitment platform: job posting, online applications, automated scoring, admin shortlisting and interview scheduling. The rule-based scoring engine cuts HR review time for every hiring round.</p>
-        <p class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Bootstrap</span></p>
-        <a class="more" href="https://github.com/machokabrian/Online-Employee-Selection-and-Hiring-System" target="_blank" rel="noopener">View code <i class="fa-brands fa-github"></i></a>
+        <span class="more" style="color:var(--muted);font-weight:500">Private project · details on request</span>
       </article>
       <article class="card reveal">
         <div class="shot"><div class="mock"><b></b><i></i><i></i><i></i></div></div>
         <h3>PembaHardware.com</h3>
         <p>Hardware shop management system. I built the database schema, all backend logic and a responsive front end. It covers product catalogue, real-time stock tracking, sales, customers and a secure admin dashboard, replacing paper-based stock records.</p>
-        <p class="tags"><span>PHP</span><span>MySQL</span><span>Bootstrap 5</span><span>JavaScript</span></p>
         <span class="more" style="color:var(--muted);font-weight:500">Client project · demo available on request</span>
       </article>
     </div>
@@ -285,7 +273,7 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px)}
       <h3>Lemways Nest: a property site the team can manage themselves</h3>
       <div class="cs-grid">
         <div><h4><i class="fa-solid fa-circle-exclamation"></i> The goal</h4><p>Lemways Nest Ltd, a Lavington-based property company working across Nairobi since 2021, needed a professional website where buyers and tenants could browse listings and reach an agent quickly, and where the team could update listings themselves.</p></div>
-        <div><h4><i class="fa-solid fa-screwdriver-wrench"></i> What I built</h4><p>A responsive site with filterable listings and a dedicated page per property: photo gallery, live Google map, agent WhatsApp and call buttons, and a mortgage or move-in estimate. Behind it, a password-protected admin and Vercel serverless functions save listings and photos to Cloudinary, with no database.</p></div>
+        <div><h4><i class="fa-solid fa-screwdriver-wrench"></i> What I built</h4><p>A responsive site with filterable listings and a dedicated page per property: photo gallery, live Google map, agent WhatsApp and call buttons, and a mortgage or move-in estimate. Behind it, a password-protected admin lets the team add listings and photos securely, with no separate database to manage.</p></div>
         <div><h4><i class="fa-solid fa-circle-check"></i> The outcome</h4><p>The team can publish or edit a listing without a developer or a rebuild, and changes show within about a minute. Every property gets its own search-friendly page and sitemap entry, on the company's own domain, lemwaysnest.co.ke.</p></div>
       </div>
     </div>
@@ -294,7 +282,7 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px)}
       <h3>PembaHardware.com: from paper stock books to a digital system</h3>
       <div class="cs-grid">
         <div><h4><i class="fa-solid fa-circle-exclamation"></i> The problem</h4><p>A hardware shop managing hundreds of products relied on manual, paper-based stock tracking.</p></div>
-        <div><h4><i class="fa-solid fa-screwdriver-wrench"></i> What I built</h4><p>As sole developer I designed the database schema, wrote all backend logic in PHP and MySQL, and built a responsive Bootstrap 5 front end with a secure admin dashboard.</p></div>
+        <div><h4><i class="fa-solid fa-screwdriver-wrench"></i> What I built</h4><p>As sole developer I designed the database schema, wrote all the backend logic, and built a responsive front end with a secure admin dashboard.</p></div>
         <div><h4><i class="fa-solid fa-circle-check"></i> The outcome</h4><p>The shop can manage its catalogue, real-time stock, sales and customers digitally. The system was delivered on cPanel shared hosting, and a demo is available on request.</p></div>
       </div>
     </div>
@@ -335,22 +323,16 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px)}
   </div>
 </section>
 </main>
-<!-- CHANGED: screenshot popup, NOT iframe -->
 <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
   <div class="project-dialog-head">
     <h2 id="projectDialogTitle">Project preview</h2>
     <button class="project-dialog-close" type="button" aria-label="Close project preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
   </div>
-  <div class="project-dialog-body">
-    <img class="project-dialog-img" src="" alt="Project preview" loading="lazy">
-    <p class="project-dialog-desc"></p>
-    <div class="project-dialog-tags"></div>
+  <iframe class="project-dialog-frame" title="Project preview" loading="lazy"></iframe>
+  <div class="project-dialog-foot">
+    <p class="project-dialog-note">Scroll inside the preview to explore the project. If it doesn't load, open it in a new tab.</p>
+    <a class="btn primary project-dialog-link" href="#" target="_blank" rel="noopener">Open in new tab <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
   </div>
-  <div class="project-dialog-actions">
-    <a class="btn primary project-dialog-link" href="#" target="_blank" rel="noopener">Open live site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-    <button class="btn ghost project-dialog-close-btn" type="button">Close</button>
-  </div>
-  <p class="project-dialog-note">Screenshot preview on this tab. Tap "Open live site" to view the full site.</p>
 </dialog>
 <a class="wafab" href="https://wa.me/254716635052?text=Hi%20Brian%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 <footer><div class="wrap">&copy; <span id="year">2025</span> Brian Machoka · Nakuru, Kenya</div></footer>
@@ -358,51 +340,39 @@ a.ccard:hover{border-color:rgba(224,179,65,.5);transform:translateY(-4px)}
 <script src="cv-data.js"></script>
 <script src="cv-generator.js"></script>
 <script>
-/* CHANGED: Same-tab screenshot popup - overrides old iframe logic in script.js */
+/* Project preview: scroll the live site inside this window, or open it in a new tab */
 (() => {
   const dialog = document.getElementById('projectDialog');
   if (!dialog) return;
-  const img = dialog.querySelector('.project-dialog-img');
-  const descEl = dialog.querySelector('.project-dialog-desc');
-  const tagsEl = dialog.querySelector('.project-dialog-tags');
+  const frame = dialog.querySelector('.project-dialog-frame');
   const titleEl = document.getElementById('projectDialogTitle');
   const openLink = dialog.querySelector('.project-dialog-link');
   const closeBtn = dialog.querySelector('.project-dialog-close');
-  const closeBtn2 = dialog.querySelector('.project-dialog-close-btn');
   let lastLink = null;
-  const closeDialog = () => { if (dialog.open) dialog.close(); document.body.style.overflow=''; if(lastLink) lastLink.focus({preventScroll:true}); };
+  const closeDialog = () => { if (dialog.open) dialog.close(); };
   document.querySelectorAll('.project-preview').forEach(link => {
     link.addEventListener('click', e => {
       e.preventDefault(); e.stopImmediatePropagation();
       lastLink = link;
-      const card = link.closest('.card');
-      const title = card?.querySelector('h3')?.textContent.trim() || 'Project preview';
-      const desc = card?.querySelector('p:not(.tags)')?.textContent.trim() || '';
-      const cardImg = card?.querySelector('.shot img')?.getAttribute('src') || '';
-      const tags = [...(card?.querySelectorAll('.tags span') || [])].map(s=>s.textContent.trim());
-      if (titleEl) titleEl.textContent = title;
-      if (descEl) descEl.textContent = desc;
-      if (tagsEl) tagsEl.innerHTML = tags.map(t=>`<span>${t}</span>`).join('');
+      const h3 = link.closest('.card') && link.closest('.card').querySelector('h3');
+      if (titleEl) titleEl.textContent = (h3 ? h3.textContent.trim() : 'Project') + ' · live preview';
+      frame.src = link.href;
       if (openLink) openLink.href = link.href;
-      if (img) {
-        img.alt = title + ' preview';
-        if (cardImg && !cardImg.includes('thum.io') && !cardImg.includes('lemways-nest.jpg')) img.src = cardImg;
-        else if (cardImg && cardImg.includes('lemways-nest.jpg')) img.src = 'https://image.thum.io/get/width/900/crop/560/' + link.href;
-        else if (cardImg) img.src = cardImg;
-        else img.src = 'https://image.thum.io/get/width/900/crop/560/' + link.href;
-        img.onerror = () => { img.src = 'https://image.thum.io/get/width/900/crop/560/' + link.href; img.onerror = null; };
-      }
-      const menu = document.getElementById('menu'); const burger = document.getElementById('burger');
-      if (menu) menu.classList.remove('open'); if (burger) burger.setAttribute('aria-expanded','false');
-      document.getElementById('navOverlay')?.classList.remove('show');
+      const menu = document.getElementById('menu'), burger = document.getElementById('burger');
+      if (menu) menu.classList.remove('open');
+      if (burger) burger.setAttribute('aria-expanded', 'false');
+      const ov = document.getElementById('navOverlay'); if (ov) ov.classList.remove('show');
       document.body.style.overflow = 'hidden';
-      if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open','');
+      if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
     }, true);
   });
   if (closeBtn) closeBtn.addEventListener('click', closeDialog);
-  if (closeBtn2) closeBtn2.addEventListener('click', closeDialog);
   dialog.addEventListener('click', e => { if (e.target === dialog) closeDialog(); });
-  dialog.addEventListener('close', () => { document.body.style.overflow=''; });
+  dialog.addEventListener('close', () => {
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+    if (lastLink) lastLink.focus({ preventScroll: true });
+  });
 })();
 </script>
 </body>
