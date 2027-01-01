@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brian Machoka | Quotation, Invoice & Receipt</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15181d;--muted:#6b7280;--gold:#e0b341;--gold2:#b8861a;--line:#e7e5df;--bg:#090b10}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:radial-gradient(900px 500px at 20% -10%,#3a2d08,transparent),var(--bg);color:var(--ink);font-size:13px;line-height:1.5;padding-bottom:50px}
+.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(10,10,14,.86);border-bottom:1px solid #2a2a2e;padding:12px}
+.wrap{max-width:860px;margin:auto}
+.tabs,.acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:9px}
+button,select{font:600 12px 'Plus Jakarta Sans',sans-serif;padding:9px 13px;border-radius:11px;border:1px solid #3a3a40;background:#1b1b21;color:#fff;cursor:pointer}
+button:hover{transform:translateY(-1px)}
+.tab.on{background:linear-gradient(135deg,#f6dc8e,var(--gold));color:#000;border-color:transparent}
+.pri{background:#ff6b6b!important;color:#000!important;border-color:transparent!important}
+#savedMsg{margin-left:auto;color:#a1a1aa;font-size:11px}
+.panel{display:none;max-width:860px;margin:12px auto;background:#15151a;border:1px solid #2a2a2e;border-radius:16px;padding:14px;color:#fff}
+.panel.open{display:block}
+.panel input{width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#0f0f13;color:#fff;margin-bottom:10px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a2a2e}
+.r small{display:block;color:#a1a1aa}
+.paper{position:relative;overflow:hidden;max-width:860px;margin:16px auto;background:#fff;padding:34px;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.paper:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--gold2),#f6dc8e,var(--gold))}
+.stamp{position:absolute;right:34px;top:210px;transform:rotate(-12deg);border:4px solid #16a34a;color:#16a34a;font-size:34px;font-weight:800;letter-spacing:.12em;padding:4px 18px;border-radius:12px;opacity:.88;display:none;pointer-events:none}
+body[data-status="PAID"] .stamp{display:block}
+.in{width:100%;min-width:0;border:0;border-bottom:1px dashed #d4d4d8;background:transparent;font:inherit;color:inherit;padding:3px 0;outline:none}
+.in:focus{border-bottom-color:var(--gold);background:#fffbeb}
+textarea.in{resize:none;overflow:hidden;display:block}
+.head{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:18px}
+.brand{display:flex;gap:14px;flex:1;min-width:250px}
+.mark{width:64px;height:64px;flex:none;border-radius:16px;background:linear-gradient(135deg,#f6dc8e,var(--gold),var(--gold2));display:grid;place-items:center;font-weight:800;font-size:20px;cursor:pointer;overflow:hidden}
+.mark img{width:100%;height:100%;object-fit:cover}
+.nm{font-size:19px;font-weight:800}
+.brand .in{font-size:12px;color:var(--muted)} .brand .nm{color:var(--ink);font-size:19px}
+.doc{text-align:right;min-width:220px}
+#title{font-size:32px;font-weight:800;letter-spacing:.05em}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:8px;text-align:left;font-size:12px}
+.meta label{color:var(--muted)} .meta .in{text-align:right}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--gold2);text-transform:uppercase;margin-bottom:5px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--ink);color:#fff;font-size:11px;text-align:left;padding:9px}
+th:first-child{border-radius:10px 0 0 10px} th:last-child{border-radius:0 10px 10px 0}
+th.n,td.n,td.amt{text-align:right}
+td{padding:5px 6px;border-bottom:1px solid var(--line)}
+td .in.n{text-align:right} td.amt{font-weight:600;white-space:nowrap}
+.q{width:52px}.u{width:64px}.p{width:96px}
+.del{border:0;background:none;color:#dc2626;font-size:19px;padding:2px}
+.add{margin:10px 0;border:1px dashed var(--gold);background:#fffbeb;color:#7c5a00}
+.bottom{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:14px}
+.qr{text-align:center;color:var(--muted);font-size:11px}
+.qr img{width:112px;height:112px;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+.tot .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
+.tot .in{width:92px;text-align:right}
+.grand{border-top:2px solid var(--ink);font-weight:800;font-size:16px;padding-top:9px!important;margin-top:5px}
+.words{background:#fffbeb;border:1px solid #f3df9d;border-radius:12px;padding:11px;margin-top:16px}
+.inv,.rec{display:none}
+body[data-type=invoice] .inv,body[data-type=receipt] .inv{display:block}
+body[data-type=receipt] .rec{display:grid}
+.sign{display:flex;justify-content:space-between;gap:34px;margin-top:42px}
+.sign div{flex:1;border-top:1px solid var(--ink);padding-top:5px;font-size:11px;color:var(--muted)}
+.foot{margin-top:20px;text-align:center;font-size:11px;color:var(--muted)}
+@media(max-width:620px){.cols,.bottom{grid-template-columns:minmax(0,1fr)}.paper{padding:20px;margin:10px}.doc{text-align:left}.stamp{top:300px}table{min-width:480px}}
+@media print{body{background:#fff;padding:0}.bar,.panel,.np{display:none!important}.paper{box-shadow:none;margin:0;max-width:none;border-radius:0}.scroll{overflow:visible}table{min-width:0}.in{border:0!important;background:transparent!important}.in::placeholder{color:transparent}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body data-type="quotation" data-status="DRAFT">
+<div class="bar"><div class="wrap">
+<div class="tabs">
+<button class="tab" data-t="quotation">Quotation</button>
+<button class="tab" data-t="invoice">Invoice</button>
+<button class="tab" data-t="receipt">Receipt</button>
+<select id="status"><option>DRAFT</option><option>SENT</option><option>PAID</option><option>OVERDUE</option></select>
+<span id="savedMsg">Autosaved</span>
+</div>
+<div class="acts">
+<button id="bNew">New</button><button id="bSave">Save</button><button id="bList">Saved</button>
+<button id="bDup">Duplicate</button><button id="bConv">Convert</button>
+<button id="bExport">Backup</button><button onclick="document.getElementById('imp').click()">Restore</button>
+<input type="file" id="imp" accept=".json" hidden>
+<button id="bWa">WhatsApp</button><button class="pri" id="bPrint">Print / PDF</button>
+</div></div></div>
+
+<div class="panel" id="panel"></div>
+
+<main class="paper">
+<div class="stamp">PAID</div>
+<section class="head">
+<div class="brand">
+<div class="mark" id="logoBox" title="Click to upload logo">BM</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+<div style="flex:1">
+<input class="in nm" data-b="name"><input class="in" data-b="role">
+<input class="in" data-b="phone"><input class="in" data-b="email">
+<input class="in" data-b="web"><input class="in" data-b="loc">
+</div></div>
+<div class="doc"><div id="title">QUOTATION</div>
+<div class="meta">
+<label>No.</label><input class="in" data-k="num">
+<label>Date</label><input class="in" type="date" data-k="date">
+<label id="dueL">Valid until</label><input class="in" type="date" data-k="due">
+<label>Currency</label><input class="in" data-k="cur" maxlength="5">
+</div></div>
+</section>
+
+<section class="cols">
+<div><div class="lbl" id="toL">Prepared for</div>
+<input class="in" data-k="client.name" placeholder="Client name">
+<input class="in" data-k="client.contact" placeholder="Phone or email">
+<textarea class="in" data-k="client.addr" rows="1" placeholder="Address / location"></textarea></div>
+<div><div class="lbl">Project / reference</div>
+<textarea class="in" data-k="project" rows="2" placeholder="e.g. Website development"></textarea></div>
+</section>
+
+<div class="scroll"><table><thead><tr><th>Description</th><th class="n q">Qty</th><th class="u">Unit</th><th class="n p">Price</th><th class="n">Amount</th><th class="np"></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<button class="add np" id="bAdd">+ Add item</button>
+
+<section class="bottom">
+<div class="qr"><img id="qr" alt="QR code"><div>Scan to visit website</div></div>
+<div class="tot">
+<div class="row"><span>Subtotal</span><b id="sub"></b></div>
+<div class="row"><span>Discount</span><input class="in" data-k="disc" data-num inputmode="decimal"></div>
+<div class="row"><span>VAT %</span><input class="in" data-k="vat" data-num inputmode="decimal"></div>
+<div class="row"><span>VAT amount</span><span id="vatA"></span></div>
+<div class="row grand"><span>TOTAL</span><span id="tot"></span></div>
+<div class="inv">
+<div class="row"><span id="paidL">Amount paid</span><input class="in" data-k="paid" data-num inputmode="decimal"></div>
+<div class="row grand"><span id="balL">BALANCE DUE</span><span id="bal"></span></div>
+</div></div>
+</section>
+
+<div class="words"><b>Amount in words:</b> <span id="words"></span></div>
+
+<section class="cols rec">
+<div><div class="lbl">Payment method</div><input class="in" data-k="method"></div>
+<div><div class="lbl">Reference / code</div><input class="in" data-k="ref" placeholder="M-Pesa transaction code"></div>
+</section>
+
+<section class="cols">
+<div><div class="lbl">Notes & terms</div><textarea class="in" data-k="notes" rows="3"></textarea></div>
+<div><div class="lbl">Payment details</div><textarea class="in" data-b="pay" rows="3"></textarea></div>
+</section>
+
+<div class="sign"><div>Authorised signature</div><div>Client signature</div></div>
+<div class="foot">Thank you for your business.</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const iso=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10),today=()=>iso(new Date()),addDays=n=>{let d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const PRE={quotation:'QUO',invoice:'INV',receipt:'REC'},NAME={quotation:'QUOTATION',invoice:'INVOICE',receipt:'RECEIPT'};
+const TERMS={quotation:'50% deposit to start, 50% on delivery. This quotation is valid until the date shown.',invoice:'Payment is due by the date shown. Thank you for your business.',receipt:'Payment received with thanks.'};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o),set=(o,p,v)=>{let a=p.split('.'),l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v};
+const n=v=>parseFloat(String(v).replace(/,/g,''))||0;
+let biz=LS('biz')||{name:'Brian Machoka',role:'Software Solutions',phone:'0716635052',email:'machokabrian0@gmail.com',web:'https://www.machokamwamba.co.ke',loc:'Kenya',pay:'M-Pesa: 0716635052\nName: Brian Machoka',logo:''};
+function nextNum(t){let c=LS('cnt')||{};c[t]=(c[t]||0)+1;LS('cnt',c);return PRE[t]+'-'+new Date().getFullYear()+'-'+String(c[t]).padStart(3,'0')}
+function blank(t,keep){return{id:Date.now().toString(36),type:t,status:t==='receipt'?'PAID':'DRAFT',num:nextNum(t),date:today(),due:t==='quotation'?addDays(14):t==='invoice'?addDays(7):today(),client:keep?keep.client:{name:'',contact:'',addr:''},project:keep?keep.project:'',items:keep?keep.items:[{d:'',q:1,u:'pcs',p:0}],disc:keep?keep.disc:0,vat:keep?keep.vat:0,paid:0,method:'M-Pesa',ref:'',notes:TERMS[t],cur:keep?keep.cur:'KES'}}
+let S=LS('cur')||blank('quotation');
+const money=v=>S.cur+' '+v.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function totals(){let sub=S.items.reduce((a,i)=>a+n(i.q)*n(i.p),0),tax=Math.max(sub-n(S.disc),0),vat=tax*n(S.vat)/100,total=tax+vat;return{sub,vat,total,bal:total-n(S.paid)}}
+function words(num){const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function h(x){return x>99?h(Math.floor(x/100))+' Hundred'+(x%100?' '+h(x%100):''):x>19?b[Math.floor(x/10)]+(x%10?' '+a[x%10]:''):a[x]}
+let c=Math.round(num*100),v=Math.floor(c/100),cents=c%100,out='';
+for(let[s,l]of[[1000000,'Million'],[1000,'Thousand'],[1,'']]){let q=Math.floor(v/s);if(q){out+=h(q)+' '+l+' ';v%=s}}
+return(out.trim()||'Zero')+' '+S.cur+(cents?' and '+h(cents)+' Cents':'')+' only'}
+function rows(){$('#rows').innerHTML=S.items.map((it,i)=>`<tr>
+<td><input class="in" data-i="${i}" data-f="d" value="${esc(it.d)}" placeholder="Description"></td>
+<td class="q"><input class="in n" data-i="${i}" data-f="q" inputmode="decimal" value="${esc(it.q)}"></td>
+<td class="u"><input class="in" data-i="${i}" data-f="u" value="${esc(it.u||'')}"></td>
+<td class="p"><input class="in n" data-i="${i}" data-f="p" inputmode="decimal" value="${esc(it.p)}"></td>
+<td class="amt" id="a${i}"></td><td class="np"><button class="del" data-del="${i}">×</button></td></tr>`).join('')}
+function fit(){$$('textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
+function calc(){let t=totals();S.items.forEach((it,i)=>{let e=$('#a'+i);if(e)e.textContent=money(n(it.q)*n(it.p))});
+$('#sub').textContent=money(t.sub);$('#vatA').textContent=money(t.vat);$('#tot').textContent=money(t.total);
+$('#bal').textContent=money(t.bal);$('#words').textContent=words(t.total);
+let src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(biz.web||'');if($('#qr').getAttribute('src')!==src)$('#qr').src=src}
+function render(){$$('[data-k]').forEach(e=>e.value=get(S,e.dataset.k)??'');$$('[data-b]').forEach(e=>e.value=biz[e.dataset.b]||'');
+document.body.dataset.type=S.type;document.body.dataset.status=S.status||'DRAFT';$('#status').value=S.status||'DRAFT';
+$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===S.type));$('#title').textContent=NAME[S.type];
+$('#dueL').textContent={quotation:'Valid until',invoice:'Due date',receipt:'Payment date'}[S.type];
+$('#toL').textContent=S.type==='receipt'?'Received from':S.type==='invoice'?'Bill to':'Prepared for';
+$('#paidL').textContent=S.type==='receipt'?'Amount received':'Amount paid';
+$('#balL').textContent=S.type==='receipt'?'BALANCE REMAINING':'BALANCE DUE';
+$('#bConv').style.display=S.type==='receipt'?'none':'';$('#bConv').textContent=S.type==='quotation'?'Make invoice':'Make receipt';
+$('#logoBox').innerHTML=biz.logo?`<img src="${esc(biz.logo)}">`:'BM';rows();calc();fit()}
+function persist(){LS('cur',S);LS('drafts',{...LS('drafts'),[S.type]:S});$('#savedMsg').textContent='Autosaved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+document.addEventListener('input',e=>{let t=e.target;
+if(t.dataset.k)set(S,t.dataset.k,t.hasAttribute('data-num')?n(t.value):t.value);
+else if(t.dataset.b){biz[t.dataset.b]=t.value;LS('biz',biz)}
+else if(t.dataset.i!==undefined)S.items[+t.dataset.i][t.dataset.f]=t.value;else return;
+persist();calc();if(t.tagName==='TEXTAREA')fit()});
+$('#status').onchange=e=>{S.status=e.target.value;persist();render()};
+document.addEventListener('click',e=>{let t=e.target;
+if(t.dataset.del!==undefined){S.items.splice(+t.dataset.del,1);if(!S.items.length)S.items.push({d:'',q:1,u:'pcs',p:0});persist();rows();calc()}
+if(t.dataset.t&&t.dataset.t!==S.type){persist();S=(LS('drafts')||{})[t.dataset.t]||blank(t.dataset.t,S);persist();render()}
+if(t.dataset.open){let d=(LS('docs')||[]).find(x=>x.id===t.dataset.open);if(d){S=structuredClone(d);persist();render();$('#panel').classList.remove('open')}}
+if(t.dataset.rm&&confirm('Delete this saved document?')){LS('docs',(LS('docs')||[]).filter(x=>x.id!==t.dataset.rm));list($('#search')?.value||'')}});
+$('#bAdd').onclick=()=>{S.items.push({d:'',q:1,u:'pcs',p:0});persist();rows();calc()};
+$('#bNew').onclick=()=>{if(confirm('Start new blank document?')){S=blank(S.type);persist();render()}};
+$('#bDup').onclick=()=>{S=structuredClone(S);S.id=Date.now().toString(36);S.num=nextNum(S.type);S.date=today();persist();render()};
+$('#bSave').onclick=()=>{let d=LS('docs')||[],i=d.findIndex(x=>x.id===S.id);i<0?d.push(structuredClone(S)):d[i]=structuredClone(S);LS('docs',d);alert('Saved on this device')};
+function list(q=''){let d=(LS('docs')||[]).slice().reverse().filter(x=>(x.num+x.client.name+NAME[x.type]).toLowerCase().includes(q.toLowerCase()));
+$('#panel').innerHTML=`<input id="search" placeholder="Search number, client or type..." value="${esc(q)}">`+(d.length?d.map(x=>`<div class="r"><div><b>${esc(x.num)}</b> · ${NAME[x.type]} · ${esc(x.status||'')}<small>${esc(x.client.name||'No client')} · ${esc(x.date)}</small></div><div><button data-open="${esc(x.id)}">Open</button> <button data-rm="${esc(x.id)}">Delete</button></div></div>`).join(''):'No saved documents found.');
+$('#search').oninput=e=>{list(e.target.value);let s=$('#search');s.focus();s.setSelectionRange(s.value.length,s.value.length)}}
+$('#bList').onclick=()=>{list();$('#panel').classList.toggle('open')};
+$('#bConv').onclick=()=>{let to=S.type==='quotation'?'invoice':'receipt',total=totals().total;S=structuredClone(S);S.type=to;S.num=nextNum(to);S.id=Date.now().toString(36);S.date=today();S.due=to==='invoice'?addDays(7):today();S.notes=TERMS[to];S.status=to==='receipt'?'PAID':'DRAFT';if(to==='receipt')S.paid=total;persist();render()};
+$('#bExport').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({biz,docs:LS('docs')||[],cnt:LS('cnt')||{}},null,2)],{type:'application/json'}));a.download='machoka-documents-backup.json';a.click()};
+$('#imp').onchange=e=>{let f=e.target.files[0];if(!f)return;f.text().then(t=>{let d=JSON.parse(t);biz=d.biz||biz;LS('biz',biz);LS('docs',d.docs||[]);LS('cnt',d.cnt||{});render();alert('Backup restored')}).catch(()=>alert('That file is not a valid backup'))};
+$('#logoBox').onclick=()=>$('#logoFile').click();
+$('#logoFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{biz.logo=r.result;LS('biz',biz);render()};r.readAsDataURL(f)};
+$('#bPrint').onclick=()=>{let o=document.title;document.title=[NAME[S.type],S.num,S.client.name].filter(Boolean).join(' ');print();document.title=o};
+$('#bWa').onclick=()=>{let t=totals(),txt=`${NAME[S.type]} ${S.num}\n${S.client.name?'For: '+S.client.name+'\n':''}Total: ${money(t.total)}${S.type!=='quotation'?'\nBalance: '+money(t.bal):''}\nFrom ${biz.name}, ${biz.phone}`;
+let ph=(S.client.contact||'').replace(/\D/g,'');open('https://wa.me/'+(ph.length>=9?ph.replace(/^0/,'254'):'')+'?text='+encodeURIComponent(txt),'_blank')};
+render();persist();
+</script>
+</body>
+</html>
