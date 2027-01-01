@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brian Machoka | Poster Maker v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--s1:#0e0e11;--s2:#131316;--s3:#19191d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--text:#f4f4f5;--text2:#d4d4d8;--muted:#9a9aa5;--gold:#e0b341;--gold2:#f3d98a;--coral:#ff6b6b;--wa:#25d366;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Poppins,Arial,sans-serif;background:radial-gradient(900px 500px at 15% -10%,rgba(224,179,65,.22),transparent),var(--bg);color:var(--text);padding:14px}
+button,select,input,textarea{font:inherit}button{padding:9px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--s3);color:#fff;font-weight:600;cursor:pointer}
+.pri{background:var(--coral);color:#000;border:0}.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;border:0}.wa{background:var(--wa);color:#000;border:0}
+.top,.layout,#holidayBar{max-width:1180px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#000;font-weight:800;overflow:hidden;cursor:pointer}
+.logo img,.pLogo img{width:100%;height:100%;object-fit:cover}
+#holidayBar{margin-bottom:12px;background:linear-gradient(135deg,rgba(224,179,65,.22),rgba(255,107,107,.12));border:1px solid rgba(224,179,65,.45);border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.layout{display:grid;grid-template-columns:370px 1fr;gap:16px;align-items:start}
+.controls{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;max-height:calc(100vh - 130px);overflow:auto}
+.controls h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}.controls h3:first-child{margin-top:0}
+label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+input,textarea,select{width:100%;margin:4px 0 10px;padding:10px;border-radius:11px;border:1px solid var(--line2);background:var(--bg);color:#fff}
+textarea{resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.checks label,.svc label{display:flex;gap:7px;align-items:center;text-transform:none;letter-spacing:0;font-size:12px;color:var(--text2);background:var(--s2);border:1px solid var(--line);padding:8px;border-radius:10px}
+.checks input,.svc input{width:auto;margin:0}.svc{display:grid;gap:6px}.svc div{display:grid;grid-template-columns:1fr 34px;gap:6px}.svc input[type=text]{margin:0;width:100%}
+input[type=range]{padding:0}.actions{display:grid;gap:8px;margin-top:14px}.actions button{width:100%}
+.previewWrap{position:sticky;top:14px}
+#poster{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:1/1;background:radial-gradient(700px 420px at 10% -10%,rgba(224,179,65,.35),transparent),linear-gradient(145deg,#111,#09090b);color:var(--text);padding:38px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 40px rgba(0,0,0,.45);border:1px solid var(--line2)}
+#poster.story{aspect-ratio:9/16}#poster.a4{aspect-ratio:1/1.414}#poster.cover{aspect-ratio:16/9}
+#poster.white{background:radial-gradient(700px 420px at 10% -10%,rgba(224,179,65,.35),transparent),#fff;color:#111}
+#poster.white .card,#poster.white .chip{background:#fff8e6;color:#111}
+#poster.center{text-align:center;align-items:center}#poster.compact{gap:10px;padding:28px}#poster.spacious{gap:26px;padding:46px}
+#poster.serif h1{font-family:"Playfair Display",serif}.script{font-family:"Dancing Script",cursive;font-size:28px;color:var(--gold)}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.25),rgba(9,9,11,.92))}
+.pattern{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.pattern.grid{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px}
+.pattern.dots{background-image:radial-gradient(rgba(224,179,65,.35) 1.5px,transparent 1.5px);background-size:24px 24px}
+.pattern.diag{background:repeating-linear-gradient(45deg,transparent 0 18px,rgba(224,179,65,.06) 18px 19px)}
+.kenyaStrip{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#000 0 33%,#bb0000 33% 66%,#006600 66%);z-index:3}
+#poster>*{position:relative;z-index:1}.sec{width:100%;cursor:grab;position:relative}.sec.drag{opacity:.45;outline:2px dashed var(--gold)}
+.moveBtns{position:absolute;right:6px;top:6px;z-index:5;display:flex;gap:4px}.moveBtns button{padding:4px 8px;font-size:12px;background:rgba(0,0,0,.65)}
+.pTop{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%}
+.pBrand{display:flex;gap:12px;align-items:center;text-align:left}.pLogo{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}
+.badge{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;font-weight:800;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:.07em;white-space:nowrap}
+.badge.coral{background:var(--coral)}.badge.green{background:var(--wa)}
+h1{font-size:50px;line-height:1.02;letter-spacing:-.02em;white-space:pre-line}h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--text2);font-size:17px;white-space:pre-line;max-width:95%}#poster.white .sub{color:#444}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.card{background:rgba(19,19,22,.88);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left}
+.card b{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:5px}
+.card span{font-size:13px;color:var(--text2);white-space:pre-line}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--s3);border:1px solid var(--line2);padding:8px 11px;border-radius:999px;font-size:13px}.chip i{color:var(--gold);font-style:normal;font-weight:800}
+.priceRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.old{text-decoration:line-through;color:var(--muted);font-size:20px}.price{font-size:36px;font-weight:800;color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}.meta span{border:1px solid var(--line2);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--text2)}
+.trust{display:flex;gap:16px;flex-wrap:wrap}.trust b{color:var(--gold);font-size:20px;display:block}.trust span{font-size:11px;color:var(--muted)}
+.quote{background:rgba(224,179,65,.1);border:1px solid rgba(224,179,65,.35);border-radius:16px;padding:14px;text-align:left;width:100%}
+.stars{color:var(--gold);letter-spacing:3px}.sticker{font-size:54px;line-height:1}
+.photo{width:100%;max-height:280px;object-fit:cover;border-radius:18px}
+.photo.circle{width:190px;height:190px;border-radius:50%;margin:auto;display:block}
+.photo.goldBorder{border:3px solid var(--gold)}.photo.right{width:46%;float:right;margin-left:14px}
+.foot{margin-top:auto;width:100%;border-top:1px solid var(--line2);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left}
+.cta{background:var(--wa);color:#000;font-weight:800;padding:12px 16px;border-radius:999px;white-space:nowrap}
+.qr{width:76px;height:76px;background:#fff;border-radius:12px;padding:5px}.small{font-size:12px;color:var(--muted)}
+[contenteditable]{outline:none;border-radius:6px}[contenteditable]:focus{background:rgba(224,179,65,.15)}
+#gallery{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;padding:18px;overflow:auto}
+#gallery.open{display:block}.galBox{max-width:980px;margin:auto;background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:18px}
+.galGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.galCard{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:10px}.galCard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000}
+.galCard button{padding:6px 8px;font-size:12px;margin:3px 2px 0 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.previewWrap{order:-1;position:static}.controls{max-height:none}h1{font-size:38px}#poster{padding:26px}.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="top">
+<div class="brand"><div class="logo" id="logoBox">BM</div><input type="file" id="logoFile" accept="image/*" hidden>
+<div><b>Brian Machoka</b><div class="small" id="saveStatus">Poster Maker v2, autosaved. Use arrows to reorder.</div></div></div>
+<div><button id="undoBtn">Undo</button> <button id="redoBtn">Redo</button> <button id="dupBtn">Duplicate</button> <button id="saveTpl">Save</button> <button id="loadTpl">Gallery</button></div>
+</div>
+<div id="holidayBar"></div>
+<div class="layout">
+<aside class="controls">
+<h3>Template</h3>
+<select id="template">
+<optgroup label="Business"><option value="services">Our Services</option><option value="website">Website Offer</option><option value="shop">Online Shop</option><option value="system">Business System</option><option value="mpesa">M-Pesa Pay Here</option><option value="price">Price List</option><option value="flash">Flash Offer</option><option value="project">Testimonial / Project Done</option></optgroup>
+<optgroup label="Wishes and Holidays"><option value="holiday">Public Holiday</option><option value="newyear">Happy New Year</option><option value="christmas">Merry Christmas</option><option value="easter">Happy Easter</option><option value="eid">Eid Mubarak</option><option value="ramadan">Ramadan Kareem</option><option value="madaraka">Madaraka Day</option><option value="mashujaa">Mashujaa Day</option><option value="jamhuri">Jamhuri Day</option><option value="labour">Labour Day</option><option value="mothers">Mother's Day</option><option value="fathers">Father's Day</option><option value="valentine">Valentine's Day</option><option value="birthday">Birthday Wish</option><option value="congrats">Congratulations</option><option value="thankyou">Thank You</option><option value="weekend">Happy Weekend</option><option value="monday">Monday Motivation</option><option value="anniversary">Business Anniversary</option><option value="customWish">Custom Wish</option></optgroup>
+</select>
+<div class="row"><div><label>Size</label><select id="size"><option value="">Square 1:1</option><option value="story">Status 9:16</option><option value="a4">A4 Flyer</option><option value="cover">Facebook Cover</option></select></div>
+<div><label>Theme</label><select id="theme"><option value="">Black Gold</option><option value="white">White Gold</option></select></div></div>
+<div class="row"><div><label>Spacing</label><select id="spacing"><option value="">Normal</option><option value="compact">Compact</option><option value="spacious">Spacious</option></select></div>
+<div><label>Alignment</label><select id="align"><option value="">Left</option><option value="center">Centre</option></select></div></div>
+<div class="row"><div><label>Font</label><select id="font"><option value="">Poppins</option><option value="serif">Playfair, Wishes</option></select></div>
+<div><label>Pattern</label><select id="pattern"><option value="">None</option><option value="grid">Code Grid</option><option value="dots">Gold Dots</option><option value="diag">Diagonal</option></select></div></div>
+<label>Sticker</label><select id="sticker"><option value="">None</option><option>🇰🇪</option><option>🎄</option><option>🎂</option><option>🎉</option><option>🌙</option><option>⭐</option><option>💻</option><option>🛒</option><option>📱</option><option>❤️</option><option>🙏</option><option>🏆</option></select>
+<h3>Show / Hide</h3><div class="checks" id="toggles"></div>
+<h3>Brand</h3>
+<label>Name</label><input id="f_name" value="Brian Machoka"><label>Tagline</label><input id="f_tag" value="Software Solutions">
+<label>Location</label><input id="f_loc" value="Nakuru, Kenya | Serving clients countrywide">
+<label>Phone</label><input id="f_phone" value="0716635052"><label>Website</label><input id="f_web" value="machokamwamba.co.ke">
+<label>Email</label><input id="f_email" value="machokabrian0@gmail.com"><label>Socials</label><input id="f_social" value="IG / TikTok / Facebook: @BrianMachoka">
+<h3>Content</h3>
+<label>Badge</label><input id="f_badge" value="OUR SERVICES">
+<label>Badge colour</label><select id="badgeColor"><option value="">Gold</option><option value="coral">Coral</option><option value="green">Green</option></select>
+<label>Headline, *word* = gold</label><textarea id="f_head" rows="3">We Build *Digital Solutions* For Your Business</textarea>
+<label>Explanation</label><textarea id="f_sub" rows="3">We help businesses grow, sell online, manage operations and serve customers better.</textarea>
+<label>Wishing message</label><textarea id="f_wish" rows="4"></textarea>
+<div class="row"><div><label>From</label><input id="f_from" value="Brian Machoka and Team"></div><div><label>Date</label><input id="f_wishDate"></div></div>
+<label>Recipient</label><input id="f_to" value="To our valued clients, family and friends">
+<h3>Language and Caption</h3>
+<div class="row"><button id="swBtn" type="button">Swahili</button><button id="enBtn" type="button">English</button></div>
+<label style="margin-top:10px;display:block">Caption, auto updates</label><textarea id="f_caption" rows="5"></textarea>
+<button id="copyCaption" style="width:100%">Copy Caption</button>
+<h3>Text Controls</h3>
+<label>Headline size</label><input type="range" id="headSize" min="28" max="76" value="50">
+<label>Body size</label><input type="range" id="bodySize" min="12" max="26" value="17">
+<label>Wish size</label><input type="range" id="wishSize" min="13" max="24" value="16">
+<label>Wish spacing</label><input type="range" id="wishLH" min="12" max="22" value="17">
+<label>Price size</label><input type="range" id="priceSize" min="22" max="56" value="36">
+<div class="row3"><div><label>Colour</label><select id="textColor"><option value="">Auto</option><option value="#ffffff">White</option><option value="#e0b341">Gold</option><option value="#ff6b6b">Coral</option><option value="#111111">Black</option></select></div>
+<div><label>Bold</label><select id="bold"><option value="800">Extra</option><option value="700">Bold</option><option value="600">Semi</option></select></div>
+<div><label>Shadow</label><select id="shadow"><option value="">Off</option><option value="0 3px 14px rgba(0,0,0,.8)">On</option></select></div></div>
+<div class="checks"><label><input type="checkbox" id="uppercase"> Uppercase</label><label><input type="checkbox" id="italic"> Italic wish</label></div>
+<h3>Services</h3><div class="svc" id="svcList"></div><button id="addSvc" style="width:100%;margin-top:8px">+ Add service</button>
+<label style="margin-top:10px;display:block">Groups, title | items</label>
+<textarea id="f_groups" rows="7">Websites and Online Selling | Website Development, Online Shops, Redesign, SEO, Hosting, Professional Email
+Business Systems | POS and Stock, School, Hotel, Salon, Church, SACCO, Rental, Clinic, Payroll
+Payments and Automation | M-Pesa Integration, STK Push, Till and Paybill, Bulk SMS, WhatsApp Chatbot, Auto Invoices
+Branding and Marketing | Logo, Posters, Price Lists, QR Menus, Google Business, WhatsApp Setup, Social Media
+IT Support | Networking, Computer Repair, Software Installation, CCTV, Backup, Security, Training</textarea>
+<label>Layout</label><select id="svcLayout"><option value="groups">Groups</option><option value="chips">Chips</option></select>
+<h3>Price List Table</h3><div class="svc" id="priceRows"></div><button id="addPrice" style="width:100%;margin-top:8px">+ Add price row</button>
+<h3>Price and Offer</h3>
+<div class="row"><div><label>Old price</label><input id="f_old"></div><div><label>Price</label><input id="f_price" value="From KES 15,000"></div></div>
+<label>Valid until</label><input id="f_valid"><label>Delivery</label><input id="f_delivery" value="Ready in 5-7 days">
+<label>Terms</label><input id="f_terms" value="50% deposit to start"><label>Included</label><input id="f_included">
+<h3>Trust</h3>
+<label>Stats, value | label</label><textarea id="f_stats" rows="3">4+ | Live Projects
+100+ | Users Supported
+Kenya | Countrywide Service</textarea>
+<label>Testimonial</label><textarea id="f_quote" rows="3">"Professional, fast and reliable. Our system works perfectly."
+- Happy Client</textarea>
+<h3>CTA and QR</h3>
+<label>CTA</label><input id="f_cta" value="Chat on WhatsApp">
+<label>QR destination</label><select id="qrType"><option value="wa">WhatsApp</option><option value="web">Website</option><option value="custom">Custom</option></select>
+<label>Message / link</label><input id="f_qrmsg" value="Hi Brian, I need a website">
+<label>M-Pesa badge</label><input id="f_mpesa" value="M-Pesa Accepted: 0716635052, Brian Machoka">
+<h3>Images</h3>
+<label>Background</label><input type="file" id="bgFile" accept="image/*">
+<label>Darkness</label><input type="range" id="bgDark" min="0" max="100" value="65">
+<button id="rmBg" style="width:100%">Remove background</button>
+<label style="margin-top:10px;display:block">Photo</label><input type="file" id="photoFile" accept="image/*">
+<div class="row"><div><label>Style</label><select id="photoStyle"><option value="">Card</option><option value="circle">Gold Circle</option><option value="right">Right</option></select></div>
+<div><label>Border</label><select id="photoBorder"><option value="goldBorder">Gold</option><option value="">None</option></select></div></div>
+<label>Photo height</label><input type="range" id="photoH" min="140" max="420" value="280">
+<label>Photo zoom</label><input type="range" id="photoZoom" min="100" max="200" value="100">
+<label>Position X</label><input type="range" id="photoX" min="0" max="100" value="50">
+<label>Position Y</label><input type="range" id="photoY" min="0" max="100" value="50">
+<button id="rmPhoto" style="width:100%">Remove photo</button>
+<h3>Before / After</h3>
+<label>Before</label><input type="file" id="beforeFile" accept="image/*">
+<label>After</label><input type="file" id="afterFile" accept="image/*">
+<div class="row"><div><label>Before label</label><input id="f_beforeLabel" value="BEFORE"></div><div><label>After label</label><input id="f_afterLabel" value="AFTER"></div></div>
+<button id="rmBA" style="width:100%">Remove before/after</button>
+<h3>Backup and Guides</h3>
+<div class="row"><button id="backupBtn" type="button">Export Backup</button><button id="restoreBtn" type="button">Restore Backup</button></div>
+<input type="file" id="restoreFile" accept=".json" hidden>
+<div class="checks" style="margin-top:10px"><label><input type="checkbox" id="safeGuide"> Safe margin</label><label><input type="checkbox" id="contrastWarn" checked> Contrast warn</label></div>
+<div id="warnBox" class="small" style="color:var(--coral)"></div>
+<h3>Export</h3>
+<div class="row"><div><label>Size</label><select id="exportSize"><option value="1080">1080px</option><option value="1920">1920px HD</option><option value="2480">2480px A4</option></select></div>
+<div><label>Format</label><select id="exportFmt"><option value="png">PNG</option><option value="jpeg">JPG</option></select></div></div>
+<div class="actions">
+<button class="pri" id="download">Download Poster</button>
+<button class="wa" id="shareImg">Share Image</button>
+<button id="shareWa">Share Text + Caption</button>
+<button class="gold" id="useDoc">Reset to Template</button>
+</div>
+</aside>
+<main class="previewWrap"><div id="poster"></div><p class="small" style="margin-top:8px">Use arrows or drag to reorder. Ctrl+S download, Ctrl+Z undo, Ctrl+D duplicate.</p></main>
+</div>
+<div id="gallery"><div class="galBox">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Saved Posters</h2><button id="closeGal">Close</button></div>
+<input id="galSearch" placeholder="Search..." style="margin-top:12px"><div class="galGrid" id="galGrid"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS=(k,v)=>{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let logo='';try{logo=LS('posterLogo')||''}catch(e){}
+let bg='',photo='',beforeImg='',afterImg='',undoStack=[],redoStack=[],restoring=false,timer;
+let order=['head','wish','photo','ba','services','priceTable','stats','quote','price','meta'];
+let services=['Website Development','Online Shops','Business Systems','M-Pesa Integration','POS and Stock Systems','Branding and Posters','Google and WhatsApp Setup','IT Support and Networking'].map(t=>({t,on:true}));
+let priceList=[{t:'Website Development',p:'From KES 15,000'},{t:'Online Shop',p:'From KES 25,000'},{t:'Business System / POS',p:'From KES 20,000'},{t:'M-Pesa Integration',p:'From KES 8,000'},{t:'Logo and Branding',p:'From KES 3,000'},{t:'Google and WhatsApp Setup',p:'From KES 2,500'}];
+const TOGGLES={badge:'Badge',price:'Price',qr:'QR',photo:'Photo',quote:'Testimonial',loc:'Location',social:'Socials',mpesa:'M-Pesa',valid:'Valid Until',stats:'Stats',groups:'Services',cta:'CTA',email:'Email',wish:'Wish',from:'From/Date',to:'Recipient',sticker:'Sticker',kenya:'Kenya Strip',priceTable:'Price Table',ba:'Before/After'};
+let show={badge:1,price:1,qr:1,photo:0,quote:0,loc:1,social:0,mpesa:1,valid:0,stats:1,groups:1,cta:1,email:0,wish:0,from:0,to:0,sticker:0,kenya:0,priceTable:0,ba:0};
+$('#toggles').innerHTML=Object.entries(TOGGLES).map(([k,v])=>`<label><input type="checkbox" data-show="${k}" ${show[k]?'checked':''}>${v}</label>`).join('');
+const W=(badge,head,sub,wish,sticker='🎉',kenya=0)=>({badge,head,sub,wish,price:'',layout:'chips',quote:0,valid:0,wishOn:1,sticker,kenya,font:'serif'});
+const TEMPLATES={
+services:{badge:'OUR SERVICES',head:'We Build *Digital Solutions* For Your Business',sub:'We help businesses grow, sell online, manage operations and serve customers better.',price:'',layout:'groups',quote:0,valid:0,sticker:'💻'},
+website:{badge:'SPECIAL OFFER',head:'Professional *Website* For Your Business',sub:'Get more customers, sell online and receive M-Pesa payments.',price:'From KES 15,000',layout:'chips',quote:0,valid:1,sticker:'💻'},
+shop:{badge:'SELL ONLINE',head:'Your Own *Online Shop*',sub:'Products, M-Pesa payments, orders and delivery in one system.',price:'From KES 25,000',layout:'chips',quote:0,valid:1,sticker:'🛒'},
+system:{badge:'BUSINESS SYSTEMS',head:'Manage Your Business *In One System*',sub:'POS, stock, sales, invoices, reports and staff management.',price:'From KES 20,000',layout:'chips',quote:0,valid:0,sticker:'📱'},
+mpesa:{badge:'PAY HERE',head:'M-Pesa / *Pochi La Biashara*',sub:'0716635052\nBrian Machoka\nThank you for your business.',price:'',layout:'chips',quote:0,valid:0,sticker:'📱'},
+price:{badge:'PRICE LIST',head:'Our *Price List*',sub:'Quality services, fair prices, professional delivery.',price:'',layout:'chips',quote:0,valid:0},
+flash:{badge:'FLASH OFFER',head:'*20% OFF* This Week Only',sub:'On websites and online shops. Limited slots available.',price:'From KES 12,000',old:'KES 15,000',layout:'chips',quote:0,valid:1,badgeColor:'coral',sticker:'⭐'},
+project:{badge:'PROJECT DONE',head:'Another Happy *Client*',sub:'We delivered a fast, modern system that helps the business sell and manage stock daily.',price:'',layout:'chips',quote:1,valid:0,sticker:'🏆'},
+holiday:W('PUBLIC HOLIDAY','Happy *Public Holiday*','Wishing you a peaceful and joyful day.','As we celebrate this special day, we thank you for your continued support and trust in us.\nMay your day be filled with peace, joy and blessings.','🇰🇪',1),
+newyear:W('HAPPY NEW YEAR','Happy *New Year*','New year, new goals, new opportunities.','Thank you for being part of our journey.\nMay this year bring you success, good health, growth and new opportunities.','🎉'),
+christmas:W('MERRY CHRISTMAS','Merry *Christmas*','Wishing you joy, peace and love this festive season.','May your home be filled with laughter, your heart with peace, and your life with blessings.\nThank you for your support throughout the year.','🎄'),
+easter:W('HAPPY EASTER','Happy *Easter*','Wishing you hope, renewal and blessings.','May this Easter bring you and your family peace, joy and new beginnings.','🙏'),
+eid:W('EID MUBARAK','Eid *Mubarak*','Wishing you and your family peace and blessings.','May Allah bless you with happiness, good health and prosperity.\nEid Mubarak to you and your loved ones.','🌙'),
+ramadan:W('RAMADAN KAREEM','Ramadan *Kareem*','Wishing you a blessed month of prayer and reflection.','May this holy month bring you peace, strength and countless blessings.','🌙'),
+madaraka:W('MADARAKA DAY','Happy *Madaraka Day*','Celebrating our freedom and progress as a nation.','Happy Madaraka Day to all Kenyans.\nMay we continue to grow, build and succeed together.','🇰🇪',1),
+mashujaa:W('MASHUJAA DAY','Happy *Mashujaa Day*','Honouring our heroes, past and present.','Today we celebrate the heroes who built our nation, and every Kenyan working hard every day.\nHappy Mashujaa Day.','🇰🇪',1),
+jamhuri:W('JAMHURI DAY','Happy *Jamhuri Day*','Proudly Kenyan, today and always.','Wishing all Kenyans a happy Jamhuri Day filled with pride, peace and unity.','🇰🇪',1),
+labour:W('LABOUR DAY','Happy *Labour Day*','Celebrating every hardworking Kenyan.','Thank you for your hard work and dedication.\nWishing you rest, success and prosperity.','🇰🇪',1),
+mothers:W("MOTHER'S DAY","Happy *Mother's Day*",'To the strongest, most loving women.','Thank you for your love, sacrifice and strength.\nToday we celebrate you.','❤️'),
+fathers:W("FATHER'S DAY","Happy *Father's Day*",'To the fathers, mentors and heroes.','Thank you for your guidance, strength and love.','🏆'),
+valentine:W("VALENTINE'S DAY","Happy *Valentine's Day*",'Celebrating love and appreciation.','Thank you for the love and support you show us.\nWishing you a day full of love and happiness.','❤️'),
+birthday:W('HAPPY BIRTHDAY','Happy *Birthday*','Wishing you an amazing year ahead.','May your day be filled with joy, laughter and blessings.\nWishing you success, good health and happiness always.','🎂'),
+congrats:W('CONGRATULATIONS','*Congratulations*','You did it, well deserved.','We celebrate your achievement and wish you even greater success ahead.','🎉'),
+thankyou:W('THANK YOU','Thank *You*','We truly appreciate you.','Thank you for trusting us and supporting our business.\nWe do not take it for granted.','🙏'),
+weekend:W('HAPPY WEEKEND','Happy *Weekend*','Rest, recharge and enjoy.','Wishing you a peaceful and refreshing weekend with your loved ones.','⭐'),
+monday:W('MONDAY MOTIVATION','New Week, *New Goals*','Start strong, stay focused.','May this week bring you favour, progress and success in everything you do.','⭐'),
+anniversary:W('ANNIVERSARY','Celebrating *Our Anniversary*','Thank you for growing with us.','Another year of serving you, building solutions and growing together.\nThank you for being part of our journey.','🎉'),
+customWish:W('BEST WISHES','Best *Wishes*','Write your subtitle here.','Write your full wishing message here.\nYou can edit every word.','🎉')};
+const SW={
+newyear:{badge:'HERI YA MWAKA MPYA',head:'Heri ya *Mwaka Mpya*',sub:'Mwaka mpya, malengo mapya, fursa mpya.',wish:'Asante kwa kuwa sehemu ya safari yetu.\nMwaka huu ukuletee mafanikio, afya njema na ukuaji.'},
+christmas:{badge:'KRISMASI NJEMA',head:'*Krismasi Njema*',sub:'Tunakutakia furaha, amani na upendo.',wish:'Nyumba yako ijae kicheko, moyo wako amani, na maisha yako baraka.'},
+madaraka:{badge:'SIKU YA MADARAKA',head:'Heri ya *Siku ya Madaraka*',sub:'Tunasherehekea uhuru na maendeleo ya taifa letu.',wish:'Heri ya Siku ya Madaraka kwa Wakenya wote.\nTuendelee kukua, kujenga na kufanikiwa pamoja.'},
+mashujaa:{badge:'SIKU YA MASHUJAA',head:'Heri ya *Siku ya Mashujaa*',sub:'Tunawaheshimu mashujaa wetu.',wish:'Leo tunawasherehekea mashujaa waliojenga taifa letu.'},
+jamhuri:{badge:'SIKU YA JAMHURI',head:'Heri ya *Siku ya Jamhuri*',sub:'Tunajivunia kuwa Wakenya.',wish:'Tunawatakia Wakenya wote Siku ya Jamhuri yenye fahari, amani na umoja.'},
+labour:{badge:'SIKU YA WAFANYAKAZI',head:'Heri ya *Siku ya Wafanyakazi*',sub:'Tunamsherehekea kila Mkenya mchapakazi.',wish:'Asante kwa kazi yako ngumu na kujitolea.'},
+easter:{badge:'PASAKA NJEMA',head:'*Pasaka Njema*',sub:'Tunakutakia tumaini na baraka.',wish:'Pasaka hii ikuletee wewe na familia yako amani na furaha.'},
+birthday:{badge:'HERI YA KUZALIWA',head:'Heri ya *Kuzaliwa*',sub:'Tunakutakia mwaka mzuri zaidi.',wish:'Siku yako ijae furaha, kicheko na baraka.'},
+thankyou:{badge:'ASANTE',head:'*Asante Sana*',sub:'Tunakuthamini sana.',wish:'Asante kwa kutuamini na kuunga mkono biashara yetu.'},
+weekend:{badge:'WIKENDI NJEMA',head:'*Wikendi Njema*',sub:'Pumzika, jiburudishe na ufurahie.',wish:'Tunakutakia wikendi yenye amani na wapendwa wako.'},
+holiday:{badge:'SIKU KUU',head:'Heri ya *Siku Kuu*',sub:'Tunakutakia siku yenye amani na furaha.',wish:'Tunakushukuru kwa sapoti na imani yako kwetu.'},
+eid:{badge:'EID MUBARAK',head:'Eid *Mubarak*',sub:'Tunakutakia amani na baraka.',wish:'Allah akubariki kwa furaha, afya njema na ustawi.'},
+ramadan:{badge:'RAMADAN KAREEM',head:'Ramadan *Kareem*',sub:'Tunakutakia mwezi wenye baraka.',wish:'Mwezi huu mtukufu ukuletee amani na baraka tele.'},
+mothers:{badge:'SIKU YA MAMA',head:'Heri ya *Siku ya Mama*',sub:'Kwa wanawake wenye nguvu na upendo.',wish:'Asante kwa upendo na nguvu zako.'},
+fathers:{badge:'SIKU YA BABA',head:'Heri ya *Siku ya Baba*',sub:'Kwa baba na mashujaa.',wish:'Asante kwa mwongozo na upendo wako.'},
+valentine:{badge:'SIKU YA WAPENDANAO',head:'Heri ya *Valentine*',sub:'Tunasherehekea upendo.',wish:'Asante kwa upendo na sapoti unayotupa.'},
+congrats:{badge:'HONGERA',head:'*Hongera Sana*',sub:'Umefanya, unastahili.',wish:'Tunasherehekea mafanikio yako.'},
+monday:{badge:'JUMATATU MPYA',head:'Wiki Mpya, *Malengo Mapya*',sub:'Anza kwa nguvu.',wish:'Wiki hii ikuletee maendeleo na mafanikio.'},
+anniversary:{badge:'MAADHIMISHO',head:'Tunasherehekea *Maadhimisho Yetu*',sub:'Asante kwa kukua nasi.',wish:'Mwaka mwingine wa kukuhudumia. Asante.'},
+services:{badge:'HUDUMA ZETU',head:'Tunajenga *Suluhisho za Kidijitali*',sub:'Tunasaidia biashara kukua na kuuza mtandaoni.',wish:''},
+website:{badge:'OFA MAALUM',head:'*Tovuti* ya Kitaalamu',sub:'Pata wateja zaidi na pokea M-Pesa.',wish:''},
+shop:{badge:'UZA MTANDAONI',head:'*Duka Lako* la Mtandaoni',sub:'Bidhaa, M-Pesa, oda na usafirishaji.',wish:''}};
+function easter(y){let a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function nthSunday(y,mo,n){let d=new Date(y,mo,1);d.setDate(1+((7-d.getDay())%7)+(n-1)*7);return d}
+const ISLAMIC={2026:[[2,18,'ramadan','Ramadan Starts'],[3,20,'eid','Eid al-Fitr'],[5,27,'eid','Eid al-Adha']],2027:[[2,8,'ramadan','Ramadan Starts'],[3,10,'eid','Eid al-Fitr'],[5,17,'eid','Eid al-Adha']],2028:[[1,28,'ramadan','Ramadan Starts'],[2,26,'eid','Eid al-Fitr'],[5,6,'eid','Eid al-Adha']]};
+function holidayList(y){let fixed=[[1,1,'newyear','New Year'],[2,14,'valentine',"Valentine's Day"],[5,1,'labour','Labour Day'],[6,1,'madaraka','Madaraka Day'],[10,20,'mashujaa','Mashujaa Day'],[12,12,'jamhuri','Jamhuri Day'],[12,25,'christmas','Christmas'],[12,26,'christmas','Boxing Day']].map(([m,d,k,n])=>({date:new Date(y,m-1,d),k,n}));
+let gf=easter(y);gf.setDate(gf.getDate()-2);
+return [...fixed,{date:gf,k:'easter',n:'Good Friday'},{date:easter(y),k:'easter',n:'Easter Sunday'},{date:nthSunday(y,4,2),k:'mothers',n:"Mother's Day"},{date:nthSunday(y,5,3),k:'fathers',n:"Father's Day"},...(ISLAMIC[y]||[]).map(([m,d,k,n])=>({date:new Date(y,m-1,d),k,n}))].sort((a,b)=>a.date-b.date)}
+function holidayCheck(){let now=new Date(),y=now.getFullYear(),list=[...holidayList(y),...holidayList(y+1)];
+let today=list.find(x=>x.date.toDateString()===now.toDateString()),next=list.find(x=>x.date>now);
+$('#holidayBar').innerHTML=today?`<div>🎉 <b>Today is ${today.n}</b><div class="small">Eid/Ramadan may shift by moon sighting.</div></div><button class="gold" onclick="goTpl('${today.k}')">Create Poster</button>`
+:`<div>🇰🇪 <b>Next: ${next.n}</b><div class="small">${next.date.toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}</div></div><button onclick="goTpl('${next.k}')">Prepare Poster</button>`}
+window.goTpl=k=>{$('#template').value=k;applyTemplate();scrollTo({top:0,behavior:'smooth'})};
+window.moveSec=(k,dir)=>{let i=order.indexOf(k),j=i+dir;if(j<0||j>=order.length)return;pushUndo();let tmp=order[i];order[i]=order[j];order[j]=tmp;draw()};
+const val=id=>$('#f_'+id)?.value||'';
+function svcUI(){$('#svcList').innerHTML=services.map((s,i)=>`<div><label><input type="checkbox" data-svc="${i}" ${s.on?'checked':''}><input type="text" data-svct="${i}" value="${esc(s.t)}"></label><button data-svcdel="${i}">x</button></div>`).join('');
+$$('[data-svc]').forEach(e=>e.onchange=()=>{pushUndo();services[+e.dataset.svc].on=e.checked;draw()});
+$$('[data-svct]').forEach(e=>e.oninput=()=>{services[+e.dataset.svct].t=e.value;draw()});
+$$('[data-svcdel]').forEach(e=>e.onclick=()=>{pushUndo();services.splice(+e.dataset.svcdel,1);svcUI();draw()})}
+function priceUI(){$('#priceRows').innerHTML=priceList.map((r,i)=>`<div><label><input type="text" data-prt="${i}" value="${esc(r.t)}"><input type="text" data-prp="${i}" value="${esc(r.p)}"></label><button data-prdel="${i}">x</button></div>`).join('');
+$$('[data-prt]').forEach(e=>e.oninput=()=>{priceList[+e.dataset.prt].t=e.value;draw()});
+$$('[data-prp]').forEach(e=>e.oninput=()=>{priceList[+e.dataset.prp].p=e.value;draw()});
+$$('[data-prdel]').forEach(e=>e.onclick=()=>{pushUndo();priceList.splice(+e.dataset.prdel,1);priceUI();draw()})}
+function makeCaption(){let tag=(val('badge')||'BrianMachoka').replace(/[^a-zA-Z0-9 ]/g,'').trim().split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join('');
+$('#f_caption').value=`${val('head').replace(/\*/g,'')} ${$('#sticker').value||''}\n${val('sub')}\n\n${show.wish&&val('wish')?val('wish')+'\n\n':''}${val('price')?val('price')+'\n':''}Phone: ${val('phone')}\nWeb: ${val('web')}\n${val('loc')}\n\n#${tag} #Kenya #Nakuru #BrianMachoka`}
+function qrData(){let t=$('#qrType').value;if(t==='web')return 'https://'+val('web').replace(/^https?:\/\//,'');if(t==='custom')return val('qrmsg');return 'https://wa.me/254'+val('phone').replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent(val('qrmsg'))}
+function sections(){
+let groups=val('groups').split('\n').filter(Boolean).map(l=>{let parts=l.split('|');return{t:(parts[0]||'').trim(),d:parts.slice(1).join('|').trim()}});
+let stats=val('stats').split('\n').filter(Boolean).map(l=>{let parts=l.split('|');return{v:(parts[0]||'').trim(),l:parts.slice(1).join('|').trim()}});
+let col=$('#textColor').value,sh=$('#shadow').value;
+return{
+head:`<div>${show.sticker&&$('#sticker').value?`<div class="sticker">${$('#sticker').value}</div>`:''}<h1 style="font-size:${$('#headSize').value}px;font-weight:${$('#bold').value};${col?'color:'+col+';':''}${sh?'text-shadow:'+sh+';':''}${$('#uppercase').checked?'text-transform:uppercase;':''}" contenteditable data-edit="head">${esc(val('head')).replace(/\*([^*]+)\*/g,'<em>$1</em>')}</h1><p class="sub" style="font-size:${$('#bodySize').value}px;margin-top:10px;${col?'color:'+col+';':''}" contenteditable data-edit="sub">${esc(val('sub'))}</p></div>`,
+wish:`${show.to&&val('to')?`<div class="small" style="color:var(--gold);font-weight:600">${esc(val('to'))}</div>`:''}${show.wish&&val('wish')?`<div class="quote" style="white-space:pre-line;font-size:${$('#wishSize').value}px;line-height:${$('#wishLH').value/10};${$('#italic').checked?'font-style:italic;':''}" contenteditable data-edit="wish">${esc(val('wish'))}</div>`:''}${show.from?`<div style="text-align:left"><div class="script">With best wishes,</div><b style="color:var(--gold)">${esc(val('from'))}</b>${val('wishDate')?`<div class="small">${esc(val('wishDate'))}</div>`:''}</div>`:''}`,
+photo:show.photo&&photo?`<div style="overflow:hidden;border-radius:18px"><img class="photo ${$('#photoStyle').value} ${$('#photoBorder').value}" style="max-height:${$('#photoH').value}px;transform:scale(${($('#photoZoom')?.value||100)/100});object-position:${$('#photoX')?.value||50}% ${$('#photoY')?.value||50}%" src="${photo}"></div>`:'',
+ba:show.ba&&(beforeImg||afterImg)?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>${beforeImg?`<img class="photo" src="${beforeImg}">`:''}<div class="badge coral" style="margin-top:6px;display:inline-block">${esc(val('beforeLabel'))}</div></div><div>${afterImg?`<img class="photo goldBorder" src="${afterImg}">`:''}<div class="badge green" style="margin-top:6px;display:inline-block">${esc(val('afterLabel'))}</div></div></div>`:'',
+services:show.groups?($('#svcLayout').value==='groups'?`<div class="grid">${groups.map(g=>`<div class="card"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></div>`).join('')}</div>`:`<div class="chips">${services.filter(s=>s.on).map(s=>`<span class="chip"><i>✓</i> ${esc(s.t)}</span>`).join('')}</div>`):'',
+priceTable:show.priceTable?`<div class="card" style="padding:0;overflow:hidden">${priceList.map(r=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)"><span>${esc(r.t)}</span><b style="color:var(--gold);white-space:nowrap">${esc(r.p)}</b></div>`).join('')}</div>`:'',
+stats:show.stats?`<div class="trust">${stats.map(s=>`<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`:'',
+quote:show.quote?`<div class="quote"><div class="stars">★★★★★</div><div style="white-space:pre-line">${esc(val('quote'))}</div></div>`:'',
+price:show.price&&(val('price')||val('old'))?`<div class="priceRow">${val('old')?`<span class="old">${esc(val('old'))}</span>`:''}<span class="price" style="font-size:${$('#priceSize').value}px" contenteditable data-edit="price">${esc(val('price'))}</span></div>`:'',
+meta:`<div class="meta">${!show.wish&&val('delivery')?`<span>${esc(val('delivery'))}</span>`:''}${!show.wish&&val('terms')?`<span>${esc(val('terms'))}</span>`:''}${!show.wish&&val('included')?`<span>${esc(val('included'))}</span>`:''}${show.valid&&val('valid')?`<span style="color:var(--coral)">${esc(val('valid'))}</span>`:''}${show.mpesa&&val('mpesa')?`<span style="color:var(--wa)">${esc(val('mpesa'))}</span>`:''}</div>`}}
+function draw(){let p=$('#poster'),sec=sections();
+p.className=[$('#size').value,$('#theme').value,$('#spacing').value,$('#align').value,$('#font').value].join(' ').trim();
+let secsHtml=order.map(k=>sec[k]?`<div class="sec" draggable="true" data-sec="${k}"><div class="moveBtns" data-export-hide="1"><button onclick="moveSec('${k}',-1)">↑</button><button onclick="moveSec('${k}',1)">↓</button></div>${sec[k]}</div>`:'').join('');
+p.innerHTML=`${bg?`<img class="bgimg" src="${bg}"><div class="shade" style="opacity:${$('#bgDark').value/100}"></div>`:''}${$('#pattern').value?`<div class="pattern ${$('#pattern').value}"></div>`:''}
+<div class="pTop"><div class="pBrand"><div class="pLogo">${logo?`<img src="${logo}">`:'BM'}</div><div><b contenteditable data-edit="name">${esc(val('name'))}</b><div class="small" contenteditable data-edit="tag">${esc(val('tag'))}</div></div></div>${show.badge?`<div class="badge ${$('#badgeColor').value}" contenteditable data-edit="badge">${esc(val('badge'))}</div>`:''}</div>
+${secsHtml}
+<div class="foot"><div><b style="font-size:20px">${esc(val('phone'))}</b><div>${esc(val('web'))}</div>${show.loc?`<div class="small">${esc(val('loc'))}</div>`:''}${show.email?`<div class="small">${esc(val('email'))}</div>`:''}${show.social?`<div class="small">${esc(val('social'))}</div>`:''}</div>${show.qr?`<img class="qr" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrData())}">`:''}${show.cta?`<div class="cta">${esc(val('cta'))}</div>`:''}</div>${show.kenya?'<div class="kenyaStrip"></div>':''}`;
+$$('[data-edit]').forEach(e=>e.oninput=()=>{let f=$('#f_'+e.dataset.edit);if(!f)return;
+if(e.dataset.edit==='head')f.value=e.innerHTML.replace(/<em>(.*?)<\/em>/gi,'*$1*').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
+else f.value=e.innerText;autosave()});
+let dragKey=null;$$('.sec').forEach(el=>{el.addEventListener('dragstart',()=>{dragKey=el.dataset.sec;el.classList.add('drag')});el.addEventListener('dragend',()=>el.classList.remove('drag'));el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();let t=el.dataset.sec;if(!dragKey||dragKey===t)return;pushUndo();order=order.filter(x=>x!==dragKey);order.splice(order.indexOf(t),0,dragKey);draw()})});
+if($('#safeGuide').checked&&$('#size').value==='story')p.insertAdjacentHTML('beforeend','<div data-export-hide="1" style="position:absolute;inset:9% 6% 14%;border:2px dashed #ff6b6b;border-radius:16px;z-index:4;pointer-events:none"></div>');
+let warn='';if($('#contrastWarn').checked&&bg&&$('#bgDark').value<35)warn='Background may be too light. Increase darkness.';
+if($('#contrastWarn').checked&&$('#theme').value==='white'&&$('#textColor').value==='#ffffff')warn='White text on White Gold theme is unreadable.';
+$('#warnBox').textContent=warn;
+if(document.activeElement?.id!=='f_caption')makeCaption();
+autosave()}
+function getState(){let o={show:show,services:services,order:order,bg:bg,photo:photo,priceList:priceList,beforeImg:beforeImg,afterImg:afterImg};
+$$('input[id],textarea[id],select[id]').forEach(e=>{if(e.type!=='file')o[e.id]=e.type==='checkbox'?e.checked:e.value});return o}
+function restore(o){if(!o)return;restoring=true;show=Object.assign({},show,o.show||{});services=o.services||services;order=o.order||order;bg=o.bg||'';photo=o.photo||'';priceList=o.priceList||priceList;beforeImg=o.beforeImg||'';afterImg=o.afterImg||'';
+Object.entries(o).forEach(([k,v])=>{let e=document.getElementById(k);if(e&&e.type!=='file'){if(e.type==='checkbox')e.checked=!!v;else e.value=v}});
+$$('[data-show]').forEach(e=>e.checked=!!show[e.dataset.show]);svcUI();priceUI();restoring=false;draw()}
+function autosave(){if(restoring)return;clearTimeout(timer);timer=setTimeout(()=>{try{LS('posterAutosave',getState());$('#saveStatus').textContent='Autosaved '+new Date().toLocaleTimeString()}catch(e){$('#saveStatus').textContent='Autosave full, delete old posters'}},500)}
+function pushUndo(){try{undoStack.push(JSON.stringify(getState()));if(undoStack.length>40)undoStack.shift();redoStack=[]}catch(e){}}
+$('#undoBtn').onclick=()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(getState()));restore(JSON.parse(undoStack.pop()))};
+$('#redoBtn').onclick=()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(getState()));restore(JSON.parse(redoStack.pop()))};
+function applyTemplate(){pushUndo();let t=TEMPLATES[$('#template').value];if(!t)return;
+$('#f_badge').value=t.badge;$('#f_head').value=t.head;$('#f_sub').value=t.sub;$('#f_wish').value=t.wish||'';$('#f_price').value=t.price||'';$('#f_old').value=t.old||'';
+$('#svcLayout').value=t.layout;$('#badgeColor').value=t.badgeColor||'';$('#sticker').value=t.sticker||'';$('#font').value=t.font||'';
+if(t.wishOn)$('#f_wishDate').value=new Date().toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric'});
+show.quote=t.quote;show.valid=t.valid;show.wish=t.wishOn?1:0;show.from=t.wishOn?1:0;show.to=t.wishOn?1:0;
+show.groups=t.wishOn?0:1;show.stats=t.wishOn?0:1;show.price=t.wishOn?0:1;show.mpesa=t.wishOn?0:1;show.cta=t.wishOn?0:1;
+show.sticker=t.sticker?1:0;show.kenya=t.kenya?1:0;show.photo=$('#template').value==='project'?1:show.photo;
+show.priceTable=$('#template').value==='price'?1:0;if($('#template').value==='price')show.groups=0;
+$$('[data-show]').forEach(e=>e.checked=!!show[e.dataset.show]);draw()}
+$('#template').onchange=applyTemplate;$('#useDoc').onclick=applyTemplate;$('#enBtn').onclick=applyTemplate;
+document.addEventListener('input',e=>{if(e.target.dataset.show)show[e.target.dataset.show]=e.target.checked?1:0;if(!e.target.closest('#poster')&&e.target.id!=='galSearch'&&e.target.id!=='f_caption')draw()});
+document.addEventListener('change',e=>{if(!e.target.closest('#poster'))draw()});
+function readFile(input,cb){let f=input.files[0];if(!f)return;let img=new Image(),url=URL.createObjectURL(f);
+img.onload=()=>{let max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));let c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);cb(c.toDataURL('image/jpeg',.82))};img.src=url}
+$('#logoBox').onclick=()=>$('#logoFile').click();
+$('#logoFile').onchange=e=>readFile(e.target,v=>{logo=v;try{LS('posterLogo',v)}catch(err){}$('#logoBox').innerHTML=`<img src="${v}">`;draw()});
+if(logo)$('#logoBox').innerHTML=`<img src="${logo}">`;
+$('#bgFile').onchange=e=>readFile(e.target,v=>{pushUndo();bg=v;draw()});
+$('#photoFile').onchange=e=>readFile(e.target,v=>{pushUndo();photo=v;show.photo=1;$$('[data-show=photo]')[0].checked=true;draw()});
+$('#beforeFile').onchange=e=>readFile(e.target,v=>{beforeImg=v;show.ba=1;$$('[data-show=ba]')[0].checked=true;draw()});
+$('#afterFile').onchange=e=>readFile(e.target,v=>{afterImg=v;show.ba=1;$$('[data-show=ba]')[0].checked=true;draw()});
+$('#rmBg').onclick=()=>{pushUndo();bg='';draw()};$('#rmPhoto').onclick=()=>{pushUndo();photo='';draw()};$('#rmBA').onclick=()=>{beforeImg='';afterImg='';draw()};
+$('#addSvc').onclick=()=>{pushUndo();services.push({t:'New Service',on:true});svcUI();draw()};
+$('#addPrice').onclick=()=>{pushUndo();priceList.push({t:'New Service',p:'KES '});priceUI();draw()};
+$('#swBtn').onclick=()=>{let s=SW[$('#template').value];if(!s)return alert('No Swahili version for this template');pushUndo();$('#f_badge').value=s.badge;$('#f_head').value=s.head;$('#f_sub').value=s.sub;$('#f_wish').value=s.wish;$('#f_to').value='Kwa wateja wetu, familia na marafiki';draw()};
+$('#copyCaption').onclick=async()=>{await navigator.clipboard.writeText($('#f_caption').value);alert('Caption copied')};
+async function renderCanvas(){let guide=$('#safeGuide').checked;$('#safeGuide').checked=false;draw();
+$$('[data-export-hide]').forEach(e=>e.style.display='none');
+await new Promise(r=>setTimeout(r,80));
+let el=$('#poster'),c=await html2canvas(el,{scale:(+$('#exportSize').value)/el.offsetWidth,useCORS:true,backgroundColor:'#09090b'});
+$('#safeGuide').checked=guide;draw();return c}
+function fileName(){return (val('badge')||'poster').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+new Date().getFullYear()+'.'+($('#exportFmt').value==='jpeg'?'jpg':'png')}
+$('#download').onclick=async()=>{let c=await renderCanvas(),a=document.createElement('a');a.download=fileName();a.href=c.toDataURL('image/'+$('#exportFmt').value,.92);a.click()};
+$('#shareImg').onclick=async()=>{let c=await renderCanvas();c.toBlob(async blob=>{let file=new File([blob],fileName(),{type:blob.type});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:val('badge'),text:$('#f_caption').value})}catch(e){}}
+else{let a=document.createElement('a');a.download=fileName();a.href=URL.createObjectURL(blob);a.click();alert('Downloaded, attach it in WhatsApp')}},'image/'+$('#exportFmt').value,.92)};
+$('#shareWa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent($('#f_caption').value),'_blank');
+async function savePoster(name){
+if(!name)return;
+let thumb='';
+try{
+let guide=$('#safeGuide').checked;$('#safeGuide').checked=false;draw();
+$$('[data-export-hide]').forEach(e=>e.style.display='none');
+thumb=(await html2canvas($('#poster'),{scale:.35,useCORS:true})).toDataURL('image/jpeg',.7);
+$('#safeGuide').checked=guide;draw();
+}catch(e){}
+let all=[];try{all=LS('myPosters')||[]}catch(e){}
+let state=getState();
+let item={id:Date.now(),name:name,date:new Date().toISOString(),thumb:thumb};
+item.data=state;
+all.unshift(item);
+try{LS('myPosters',all)}catch(e){alert('Storage full, delete old posters')}
+}
+$('#saveTpl').onclick=async()=>{await savePoster(prompt('Poster name',val('badge')));alert('Saved to Gallery')};
+$('#dupBtn').onclick=async()=>{await savePoster(prompt('Duplicate name',val('badge')+' Copy'));alert('Duplicated to Gallery')};
+function renderGallery(){let q=($('#galSearch').value||'').toLowerCase(),all=[];try{all=(LS('myPosters')||[]).filter(x=>x.name.toLowerCase().includes(q))}catch(e){}
+$('#galGrid').innerHTML=all.length?all.map(x=>`<div class="galCard">${x.thumb?`<img src="${x.thumb}">`:'<img>'}<b>${esc(x.name)}</b><div class="small">${new Date(x.date).toLocaleString()}</div><button onclick="openPoster(${x.id})">Open</button><button onclick="dupPoster(${x.id})">Duplicate</button><button onclick="delPoster(${x.id})">Delete</button></div>`).join(''):'<p class="small">No saved posters.</p>'}
+window.openPoster=id=>{let x=(LS('myPosters')||[]).find(a=>a.id===id);if(x){pushUndo();restore(x.data);$('#gallery').classList.remove('open')}};
+window.dupPoster=id=>{let all=LS('myPosters')||[],x=all.find(a=>a.id===id);if(x){let copy=Object.assign({},x,{id:Date.now(),name:x.name+' Copy',date:new Date().toISOString()});all.unshift(copy);LS('myPosters',all);renderGallery()}};
+window.delPoster=id=>{if(confirm('Delete?')){LS('myPosters',(LS('myPosters')||[]).filter(a=>a.id!==id));renderGallery()}};
+$('#loadTpl').onclick=()=>{$('#gallery').classList.add('open');renderGallery()};
+$('#closeGal').onclick=()=>$('#gallery').classList.remove('open');$('#galSearch').oninput=renderGallery;
+$('#backupBtn').onclick=()=>{let data={logo:logo,autosave:getState(),saved:LS('myPosters')||[]};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='brian-machoka-poster-backup.json';a.click()};
+$('#restoreBtn').onclick=()=>$('#restoreFile').click();
+$('#restoreFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);logo=d.logo||logo;LS('posterLogo',logo);LS('myPosters',d.saved||[]);if(logo)$('#logoBox').innerHTML=`<img src="${logo}">`;restore(d.autosave);alert('Backup restored')}catch(err){alert('Invalid backup')}};r.readAsText(f)};
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;let k=e.key.toLowerCase();
+if(k==='s'){e.preventDefault();$('#download').click()}if(k==='z'){e.preventDefault();$('#undoBtn').click()}if(k==='d'){e.preventDefault();$('#dupBtn').click()}});
+holidayCheck();svcUI();priceUI();
+let saved=null;try{saved=LS('posterAutosave')}catch(e){}
+if(saved&&saved.template)restore(saved);else applyTemplate();
+</script>
+</body></html>
